@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory; // <-- Tambahkan ini
 use Illuminate\Database\Eloquent\Model;
 
 class Supplier extends Model
 {
-    // Tambahkan baris ini untuk memberi izin pengisian data:
+    use HasFactory; // <-- Tambahkan ini
+
     protected $fillable = ['name', 'location'];
 
-    // (Biarkan fungsi public function items() yang sudah ada di bawahnya)
-    public function items() 
+    public function items()
     {
-        return $this->hasMany(items::class);
+        return $this->hasMany(Items::class);
     }
 }

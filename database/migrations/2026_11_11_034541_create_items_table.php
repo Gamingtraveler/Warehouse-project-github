@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('items', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('item_name');
             $table->foreignId('supplier_id')->constrained('suppliers');
             $table->integer('quantity');
             $table->date('entry_date');

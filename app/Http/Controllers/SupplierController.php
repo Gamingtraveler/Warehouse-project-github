@@ -19,7 +19,7 @@ class SupplierController extends Controller
     /* Show the form for creating a new resource.*/
     public function create()
     {
-        //
+        return view('suppliers.create');
     }
 
     /**
@@ -60,6 +60,7 @@ class SupplierController extends Controller
      */
     public function destroy(Supplier $supplier)
     {
-        //
+    $supplier->delete();
+    return redirect()->route('suppliers.index')->with('success', 'Supplier deleted successfully.');
     }
 }

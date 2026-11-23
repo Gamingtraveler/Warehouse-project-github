@@ -3,8 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Items;
-use Illuminate\Http\Request;
 use App\Models\Supplier;
+use Illuminate\Http\Request;
 
 class ItemsController extends Controller
 {
@@ -23,17 +23,26 @@ class ItemsController extends Controller
      */
     public function create()
     {
-        
+        $suppliers = Supplier::all();
+        return view('items.create', compact('suppliers'));
     }
-
 
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
-        Items::create($request->all());
-        return redirect('/items')->with('success', 'Item created successfully.');
+        $validated = $request->validate([
+            'supplier_id' => 'required|exists:suppliers,id',
+            'item_name' => 'required|string|max:255',
+            'quantity' => 'required|integer|min:0',
+            'entry_date' => 'required|date',
+            'expiration_date' => 'nullable|date|after_or_equal:entry_date',
+        ]);
+
+        Items::create($validated);
+
+        return redirect()->route('items.index')->with('success', 'Item created successfully.');
     }
 
     /**
@@ -63,8 +72,9 @@ class ItemsController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(Items $items)
+    public function destroy(Items $item)
     {
-        //
+        $item->delete();
+        return redirect('/items')->with('success', 'Item deleted successfully.');
     }
 }

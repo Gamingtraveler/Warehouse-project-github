@@ -2,45 +2,25 @@
 
 namespace Database\Factories;
 
-use App\Models\items;
+use App\Models\Items;
 use App\Models\Supplier;
 use Illuminate\Database\Eloquent\Factories\Factory;
-use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 /**
- * @extends Factory<items>
+ * @extends Factory<Items>
  */
-class itemsFactory extends Factory
-{
-    /**
-     * The current password being used by the factory.
-     */
-    protected static ?string $password;
+class ItemsFactory extends Factory
+{   
+    protected $model = Items::class;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
-    {
-        return [
-            'name' => fake()->name(),
-            'supplier_id' => fake()->randomElement(Supplier::pluck('id')->toArray()),
-            'quantity' => fake()->numberBetween(1, 100),
-            'entry_date' => fake()->date(),
-            'expiration_date' => fake()->optional()->date(),
-        ];
-    }
-
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
-    }
+{
+    return [
+        'item_name' => fake()->words(2, true),
+        'supplier_id' => Supplier::inRandomOrder()->value('id') ?? Supplier::factory(),
+        'quantity' => fake()->numberBetween(1, 100),
+        'entry_date' => fake()->date(),
+        'expiration_date' => fake()->optional()->date(),
+    ];
+}
 }

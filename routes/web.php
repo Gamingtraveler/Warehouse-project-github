@@ -4,19 +4,24 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ItemsController;
 
-
-Route::get('/suppliers', [SupplierController::class, 'index']);
-Route::post('/suppliers', [SupplierController::class, 'store']); 
-
-Route::get('/items', [ItemsController::class, 'index']);
-Route::post('/items', [ItemsController::class, 'store']); 
-
-
-
+// Home route
 Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::get('/home', function () {
     return view('home');
-});
+})->name('home');
+
+Route::redirect('/home', '/');
+
+Route::view('/create', 'create')->name('create.index');
+
+// Suppliers routes
+Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers.index');
+Route::get('/suppliers/create', [SupplierController::class, 'create'])->name('suppliers.create');
+Route::post('/suppliers', [SupplierController::class, 'store'])->name('suppliers.store');
+Route::put('/suppliers/{supplier}', [SupplierController::class, 'update'])->name('suppliers.update');
+Route::delete('/suppliers/{supplier}', [SupplierController::class, 'destroy'])->name('suppliers.destroy');
+
+// Items routes
+Route::get('/items', [ItemsController::class, 'index'])->name('items.index');
+Route::get('/items/create', [ItemsController::class, 'create'])->name('items.create');
+Route::post('/items', [ItemsController::class, 'store'])->name('items.store');
+Route::delete('/items/{item}', [ItemsController::class, 'destroy'])->name('items.destroy');

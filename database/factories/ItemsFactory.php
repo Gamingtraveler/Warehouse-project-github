@@ -13,11 +13,11 @@ class ItemsFactory extends Factory
 {   
     protected $model = Items::class;
 
-    public function definition(): array
+public function definition(): array
 {
     return [
-        'item_name' => fake()->words(2, true),
-        'supplier_id' => Supplier::inRandomOrder()->value('id') ?? Supplier::factory(),
+        'name' => fake()->words(2, true), // Ubah dari 'item_name' menjadi 'name'
+        'supplier_id' => \App\Models\Supplier::inRandomOrder()->first()->id ?? \App\Models\Supplier::factory(),
         'quantity' => fake()->numberBetween(1, 100),
         'entry_date' => fake()->date(),
         'expiration_date' => fake()->optional()->date(),

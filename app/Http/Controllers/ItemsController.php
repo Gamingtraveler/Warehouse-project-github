@@ -20,7 +20,7 @@ class ItemsController extends Controller
         }
         $items = $query->with('supplier')->get();
         $suppliers = Supplier::all();
-        return view('items.index', compact('items', 'suppliers'));
+        return view('Items.index', compact('items', 'suppliers'));
     }
 
     /**
@@ -29,7 +29,7 @@ class ItemsController extends Controller
     public function create()
     {
         $suppliers = Supplier::all();
-        return view('items.create', compact('suppliers'));
+        return view('Items.create', compact('suppliers'));
     }
 
     /**

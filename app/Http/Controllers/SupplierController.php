@@ -12,7 +12,12 @@ class SupplierController extends Controller
      */
     public function index()
     {
-        $suppliers = Supplier::all(); // dd($suppliers);//
+        $query = Supplier::query();
+        if (request()->has('search')) {
+            $search = request()->input('search');
+            $query->where('name', 'like', "%{$search}%");
+        }
+        $suppliers = $query->get(); // dd($suppliers);//
         return view('suppliers.index', compact('suppliers'));    
         }
 

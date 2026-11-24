@@ -13,7 +13,12 @@ class ItemsController extends Controller
      */
     public function index()
     {
-        $items = Items::with('supplier')->get();
+        $query = Items::query();
+        if (request()->has('search')) {
+            $search = request()->input('search');
+            $query->where('name', 'like', "%{$search}%");
+        }
+        $items = $query->with('supplier')->get();
         $suppliers = Supplier::all();
         return view('items.index', compact('items', 'suppliers'));
     }

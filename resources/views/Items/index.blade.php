@@ -16,6 +16,19 @@
                 + Create Item
             </a>
         </div>
+                        <form action="{{ route('suppliers.index') }}" method="GET" class="search-form">
+                    <input 
+                    type="text" 
+                    name="search" 
+                    placeholder="Search suppliers" 
+                    class="search-input"
+                    value="{{ request('search') }}">
+
+                    <button type="submit" class="btn btn-secondary">Search</button>
+                    @if (request('search'))
+                        <a href="{{ route('suppliers.index') }}" class="btn btn-secondary">Reset</a>
+                    @endif
+                </form>
 
         <table class="data-table">
             <thead>

@@ -16,17 +16,17 @@
                 + Create Item
             </a>
         </div>
-                        <form action="{{ route('suppliers.index') }}" method="GET" class="search-form">
+                    <form action="{{ route('items.index') }}" method="GET" class="search-form">
                     <input 
                     type="text" 
                     name="search" 
-                    placeholder="Search suppliers" 
+                    placeholder="Search items" 
                     class="search-input"
                     value="{{ request('search') }}">
 
                     <button type="submit" class="btn btn-secondary">Search</button>
                     @if (request('search'))
-                        <a href="{{ route('suppliers.index') }}" class="btn btn-secondary">Reset</a>
+                        <a href="{{ route('items.index') }}" class="btn btn-secondary">Reset</a>
                     @endif
                 </form>
 

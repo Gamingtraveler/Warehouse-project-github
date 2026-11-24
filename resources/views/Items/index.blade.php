@@ -46,7 +46,7 @@
                 @forelse ($items as $item)
                     <tr>
                         <td>{{ $loop->iteration }}</td>
-                        <td><strong>{{ $item->item_name }}</strong></td>
+                        <td><strong>{{ $item->name }}</strong></td>
                         <td>#{{ $item->supplier_id }}</td>
                         <td><span class="badge">{{ $item->quantity }} pcs</span></td>
                         <td>{{ $item->entry_date }}</td>

@@ -1,6 +1,7 @@
 <x-layout>
     <x-slot:title>Supplier List</x-slot:title>
 
+    
     <div class="container">
         <div class="page-header">
             <h1 class="page-title">Supplier List</h1>
@@ -17,6 +18,20 @@
                 </tr>
             </thead>
             <tbody>
+                <form action="{{ route('suppliers.index') }}" method="GET" class="search-form">
+                    <input 
+                    type="text" 
+                    name="search" 
+                    placeholder="Search suppliers" 
+                    class="search-input"
+                    value="{{ request('search') }}">
+
+                    <button type="submit" class="btn btn-secondary">Search</button>
+                    @if (request('search'))
+                        <a href="{{ route('suppliers.index') }}" class="btn btn-secondary">Reset</a>
+                    @endif
+                </form>
+            
                 @forelse ($suppliers as $supplier)
                     <tr>
                         <td>{{ $loop->iteration }}</td>

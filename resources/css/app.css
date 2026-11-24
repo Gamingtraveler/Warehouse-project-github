@@ -197,3 +197,50 @@ body {
 .btn-danger:hover {
     background-color: #b91c1c;
 }
+
+/* =========================================
+   7. search input
+   ========================================= */
+   /* Search Bar Ukuran Kecil (Compact) */
+form.search-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+.search-btn {
+    height: 2=18px;          /* Ubah tinggi tombol (samakan dengan tinggi .search-input) */
+    padding: 0 10px;       /* Ubah angka 10px untuk mengatur lebar kiri-kanan tombol */
+    font-size: 0.8rem;     /* Ubah ukuran tulisan "Search" */
+    border-radius: 4px;    /* Ubah kelengkungan sudut tombol */
+    
+    /* Opsional: tambahkan 2 baris di bawah ini jika ingin mengganti warna tombol */
+    background-color: #1e40af; 
+    color: #ffffff;
+}
+
+form.search-form input.search-input {
+    width: 140px;
+    height: 26px;
+    padding: 2px 8px;
+    font-size: 0.85rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    box-sizing: border-box;
+    outline: none;
+}
+
+form.search-form input.search-input:focus {
+    border-color: #1e40af;
+}
+
+form.search-form .btn {
+    height: 26px;
+    padding: 0 10px;
+    font-size: 0.8rem;
+    line-height: 26px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

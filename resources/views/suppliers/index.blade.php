@@ -7,7 +7,7 @@
             <h1 class="page-title">Supplier List</h1>
             <a href="{{ route('suppliers.create') }}" class="btn btn-primary">+ Create Supplier</a>
         </div>
-
+        
         <table class="data-table">
             <thead>
                 <tr>
@@ -18,6 +18,7 @@
                 </tr>
             </thead>
             <tbody>
+                
                 <form action="{{ route('suppliers.index') }}" method="GET" class="search-form">
                     <input 
                     type="text" 
@@ -37,6 +38,11 @@
                         <td>{{ $loop->iteration }}</td>
                         <td><strong>{{ $supplier->name }}</strong></td>
                         <td>{{ $supplier->location }}</td>
+                        <td>
+                            <a href="{{ route('suppliers.show', $supplier->id) }}" style="color: #0d6efd; font-weight: bold; text-decoration: none;">
+                                {{ $supplier->name }}
+                            </a>
+                        </td>
                         <td>
                             <form action="{{ route('suppliers.destroy', $supplier->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this supplier?')">
                                 @csrf

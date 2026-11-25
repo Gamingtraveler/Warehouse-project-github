@@ -13,6 +13,6 @@ class Supplier extends Model
 
     public function items()
     {
-        return $this->hasMany(Items::class);
-    }
+        return $this->hasMany(Items::class, 'supplier_id');   
+     }
 }

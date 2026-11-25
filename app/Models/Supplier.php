@@ -10,7 +10,6 @@ class Supplier extends Model
     use HasFactory; // <-- Tambahkan ini
 
     protected $fillable = ['name', 'location'];
-
     public function items()
     {
         return $this->hasMany(Items::class, 'supplier_id');   

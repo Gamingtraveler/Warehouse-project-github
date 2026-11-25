@@ -45,6 +45,7 @@
             <tbody>
                 @forelse ($items as $item)
                     <tr>
+                        
                         <td>{{ $loop->iteration }}</td>
                         <td><strong>{{ $item->name }}</strong></td>
                         <td>#{{ $item->supplier_id }}</td>
@@ -66,6 +67,7 @@
                             </form>     
                         </td>
                     </tr>
+                    
                 @empty
                     <tr>
                         <td colspan="7" class="text-center">

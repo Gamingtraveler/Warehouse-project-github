@@ -24,7 +24,7 @@ class SupplierController extends Controller
     /* Show the form for creating a new resource.*/
     public function create()
     {
-        return view('suppliers.create');
+        return view('suppliers.create')->with('success', 'Supplier created successfully.');
     }
 
     /**
@@ -42,7 +42,7 @@ class SupplierController extends Controller
     public function show(Supplier $supplier)
     {
         $supplier->load('items');
-        return view('suppliers.show', compact('supplier'));
+        return view('suppliers.show', compact('supplier'))->with('success', 'Supplier updated successfully.');
     }
 
     /**

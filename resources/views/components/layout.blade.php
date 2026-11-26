@@ -7,6 +7,11 @@
     @vite('resources/css/app.css')
 </head>
 <body>
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif 
 
     <!-- Reusable navbar component -->
     <x-navbar />

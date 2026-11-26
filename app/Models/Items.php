@@ -9,7 +9,13 @@ class Items extends Model
 {
     use HasFactory;
     // Tambahkan baris ini:
-    protected $fillable = ['supplier_id', 'name', 'quantity', 'entry_date', 'expiration_date'];
+    protected $fillable = [
+        'name',
+        'supplier_id',
+        'quantity',
+        'entry_date',
+        'expiration_date',
+    ];
     public function supplier() 
     {
         return $this->belongsTo(Supplier::class);

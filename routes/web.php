@@ -24,5 +24,7 @@ Route::get('/suppliers/{supplier}', [SupplierController::class, 'show'])->name('
 // Items routes
 Route::get('/items', [ItemsController::class, 'index'])->name('items.index');
 Route::get('/items/create', [ItemsController::class, 'create'])->name('items.create');
+Route::get('/items/{item}/edit', [ItemsController::class, 'edit'])->name('items.edit');
+Route::put('/items/{item}', [ItemsController::class, 'update'])->name('items.update');
 Route::post('/items', [ItemsController::class, 'store'])->name('items.store');
 Route::delete('/items/{item}', [ItemsController::class, 'destroy'])->name('items.destroy');

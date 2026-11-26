@@ -29,7 +29,7 @@ class ItemsController extends Controller
     public function create()
     {
         $suppliers = Supplier::all();
-        return view('Items.create', compact('suppliers'));
+        return view('Items.create', compact('suppliers'))->with ('success', 'Item created successfully.');
     }
 
     /**
@@ -45,7 +45,13 @@ class ItemsController extends Controller
             'expiration_date' => 'nullable|date|after_or_equal:entry_date',
         ]);
 
-        Items::create($validated);
+        Items::create([
+            'supplier_id' => $validated['supplier_id'],
+            'name' => $validated['item_name'],
+            'quantity' => $validated['quantity'],
+            'entry_date' => $validated['entry_date'],
+            'expiration_date' => $validated['expiration_date'] ?? null,
+        ]);
 
         return redirect()->route('items.index')->with('success', 'Item created successfully.');
     }
@@ -61,17 +67,34 @@ class ItemsController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Items $items)
+    public function edit(Items $item)
     {
-        //
+        $suppliers = Supplier::all();
+        return view('Items.edit', compact('item', 'suppliers'))->with('success', 'Item updated successfully.');
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Items $items)
+    public function update(Request $request, Items $item)
     {
-        //
+        $validated = $request->validate([
+            'supplier_id' => 'required|exists:suppliers,id',
+            'item_name' => 'required|string|max:255',
+            'quantity' => 'required|integer|min:0',
+            'entry_date' => 'required|date',
+            'expiration_date' => 'nullable|date|after_or_equal:entry_date',
+        ]);
+
+        $item->update([
+            'supplier_id' => $validated['supplier_id'],
+            'name' => $validated['item_name'],
+            'quantity' => $validated['quantity'],
+            'entry_date' => $validated['entry_date'],
+            'expiration_date' => $validated['expiration_date'] ?? null,
+        ]);
+
+        return redirect()->route('items.index')->with('success', 'Item updated successfully.');
     }
 
     /**

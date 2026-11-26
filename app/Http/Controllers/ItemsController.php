@@ -8,101 +8,69 @@ use Illuminate\Http\Request;
 
 class ItemsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        $query = Items::query();
-        if (request()->has('search')) {
-            $search = request()->input('search');
-            $query->where('name', 'like', "%{$search}%");
-        }
-        $items = $query->with('supplier')->get();
-        $suppliers = Supplier::all();
-        return view('Items.index', compact('items', 'suppliers'));
+        $items = Items::with('supplier')->get();
+        return view('Items.index', compact('items'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
         $suppliers = Supplier::all();
-        return view('Items.create', compact('suppliers'))->with ('success', 'Item created successfully.');
+        return view('Items.create', compact('suppliers'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'item_name'   => 'required|string|max:255',
+            'quantity'    => 'required|integer|min:0',
             'supplier_id' => 'required|exists:suppliers,id',
-            'item_name' => 'required|string|max:255',
-            'quantity' => 'required|integer|min:0',
-            'entry_date' => 'required|date',
-            'expiration_date' => 'nullable|date|after_or_equal:entry_date',
+            'entry_date'  => 'required|date',
         ]);
 
         Items::create([
+            'name'        => $validated['item_name'],
+            'quantity'    => $validated['quantity'],
             'supplier_id' => $validated['supplier_id'],
-            'name' => $validated['item_name'],
-            'quantity' => $validated['quantity'],
-            'entry_date' => $validated['entry_date'],
-            'expiration_date' => $validated['expiration_date'] ?? null,
+            'entry_date'  => $validated['entry_date'],
         ]);
 
         return redirect()->route('items.index')->with('success', 'Item created successfully.');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Items $items)
+    public function edit(string $id)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Items $item)
-    {
+        $item = Items::findOrFail($id);
         $suppliers = Supplier::all();
-        return view('Items.edit', compact('item', 'suppliers'))->with('success', 'Item updated successfully.');
+        return view('Items.edit', compact('item', 'suppliers'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Items $item)
+    public function update(Request $request, string $id)
     {
         $validated = $request->validate([
+            'item_name'   => 'required|string|max:255',
+            'quantity'    => 'required|integer|min:0',
             'supplier_id' => 'required|exists:suppliers,id',
-            'item_name' => 'required|string|max:255',
-            'quantity' => 'required|integer|min:0',
-            'entry_date' => 'required|date',
-            'expiration_date' => 'nullable|date|after_or_equal:entry_date',
+            'entry_date'  => 'required|date',
         ]);
 
+        $item = Items::findOrFail($id);
         $item->update([
+            'name'        => $validated['item_name'],
+            'quantity'    => $validated['quantity'],
             'supplier_id' => $validated['supplier_id'],
-            'name' => $validated['item_name'],
-            'quantity' => $validated['quantity'],
-            'entry_date' => $validated['entry_date'],
-            'expiration_date' => $validated['expiration_date'] ?? null,
+            'entry_date'  => $validated['entry_date'],
         ]);
 
         return redirect()->route('items.index')->with('success', 'Item updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Items $item)
+    public function destroy(string $id)
     {
+        $item = Items::findOrFail($id);
         $item->delete();
-        return redirect('/items')->with('success', 'Item deleted successfully.');
+
+        return redirect()->route('items.index')->with('success', 'Item deleted successfully.');
     }
 }

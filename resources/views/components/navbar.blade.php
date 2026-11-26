@@ -14,6 +14,9 @@
                 <li class="nav-item"><a href="{{ route('items.index') }}" class="nav-link">Items</a></li>
             @endif
 
+            @if (!request()->routeIs('stock-logs.index'))
+                <li class="nav-item"><a href="{{ route('stock-logs.index') }}" class="nav-link">Stock Logs</a></li>
+            @endif
         </ul>
     </div>
 </nav>

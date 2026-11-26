@@ -3,15 +3,24 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\SupplierController;
 use App\Http\Controllers\ItemsController;
+use App\Http\Controllers\StockLogController;
+use App\Models\StockLog;
 
 // Home route
 Route::get('/', function () {
-    return view('home');
+    $logs = StockLog::with('item')
+        ->latest('date')
+        ->latest('id')
+        ->paginate(10);
+
+    return view('home', compact('logs'));
 })->name('home');
 
 Route::redirect('/home', '/');
 
-Route::view('/create', 'create')->name('create.index');
+
+// Stock Logs routes
+Route::get('/stock-logs', [StockLogController::class, 'index'])->name('stock-logs.index');
 
 // Suppliers routes
 Route::get('/suppliers', [SupplierController::class, 'index'])->name('suppliers.index');

@@ -25,10 +25,10 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="item_name" class="form-label">Item Name</label>
-                    <input type="text" name="item_name" id="item_name" class="form-control" 
-                           value="{{ old('item_name', $item->name) }}" placeholder="Enter item name" required>
-                    @error('item_name') <span class="form-error">{{ $message }}</span> @enderror
+                    <label for="name" class="form-label">Item Name</label>
+                    <input type="text" name="name" id="name" class="form-control" 
+                           value="{{ old('name', $item->name) }}" placeholder="Enter item name" required>
+                    @error('name') <span class="form-error">{{ $message }}</span> @enderror
                 </div>
 
                 <div class="form-group">

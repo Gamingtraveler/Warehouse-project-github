@@ -10,15 +10,16 @@ class Items extends Model
 {
     use HasFactory, LogsActivity;
 
-    protected $fillable = ['name', 'quantity', 'supplier_id', 'entry_date'];
+    protected $fillable = [
+        'name',
+        'quantity',
+        'price',
+        'supplier_id',
+        'entry_date',
+    ];
 
     public function supplier()
     {
-        return $this->belongsTo(Supplier::class);
-    }
-
-    public function stockLogs()
-    {
-        return $this->hasMany(StockLog::class, 'item_id');
+        return $this->belongsTo(Supplier::class, 'supplier_id');
     }
 }

@@ -2,16 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory; // <-- Tambahkan ini
+use App\Traits\LogsActivity;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Supplier extends Model
 {
-    use HasFactory; // <-- Tambahkan ini
+    use HasFactory, LogsActivity;
 
-    protected $fillable = ['name', 'location'];
+    protected $fillable = [
+        'name',
+        'location',
+    ];
+
     public function items()
     {
-        return $this->hasMany(Items::class, 'supplier_id');   
-     }
+        return $this->hasMany(Items::class, 'supplier_id');
+    }
 }
